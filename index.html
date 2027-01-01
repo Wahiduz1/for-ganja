@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150b2e">
+<meta name="robots" content="noindex">
+<title>The Saniya Files</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="floaties" aria-hidden="true"></div>
+
+<header>
+  <ol id="progress" aria-label="Progress">
+    <li><span>Welcome</span></li><li><span>Quiz</span></li><li><span>Memories</span></li><li><span>Gossip</span></li><li><span>Surprise</span></li>
+  </ol>
+  <button id="music" type="button" aria-pressed="false" aria-label="Play background music">♫</button>
+</header>
+
+<main>
+  <!-- 1. WELCOME -->
+  <section class="stage active" data-stage="0">
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 220 150">
+        <g class="bob"><path d="M20 22h80a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H58L36 98l4-18H20A14 14 0 0 1 6 66V36a14 14 0 0 1 14-14Z" fill="#f7a8c9"/><text x="60" y="58" text-anchor="middle" font-size="22">🤫 psst</text></g>
+        <g class="bob late"><path d="M122 52h76a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14h-6l4 20-24-20h-50a14 14 0 0 1-14-14V66a14 14 0 0 1 14-14Z" fill="#c9b6ff"/><text x="160" y="89" text-anchor="middle" font-size="22">😂 WHAT?!</text></g>
+      </svg>
+    </div>
+    <h1 tabindex="-1">HEY SANIYA! 🚨</h1>
+    <p class="lead">Your friendship investigation has officially started.</p>
+    <p>Before entering 2027, you must pass a highly confidential friendship test.</p>
+    <p class="warning">WARNING: This website contains excessive memories, unlimited gossip references, and questionable levels of fun. 😂</p>
+    <p class="year">HAPPY NEW YEAR 2027! ✨</p>
+    <button class="btn" type="button" data-next>LET'S INVESTIGATE →</button>
+  </section>
+
+  <!-- 2. QUESTIONS -->
+  <section class="stage" data-stage="1" hidden>
+    <h2 tabindex="-1">How well do you remember our friendship? 👀</h2>
+    <p class="hint">Tap a card to reveal the answer.</p>
+    <div class="cards">
+      <button type="button" class="card" aria-expanded="false">
+        <span class="inner">
+          <span class="face front"><b>Question 1</b>What is one thing Saniya would probably reject immediately?<i>Tap to reveal 🔍</i></span>
+          <span class="face back" aria-hidden="true">Junk food and packaged food! 😂 Apparently, even the snacks need to pass a quality inspection before getting approval.</span>
+        </span>
+      </button>
+      <button type="button" class="card" aria-expanded="false">
+        <span class="inner">
+          <span class="face front"><b>Question 2</b>What is one activity we can never get tired of?<i>Tap to reveal 🔍</i></span>
+          <span class="face back" aria-hidden="true">Having fun and gossiping! We can start with one small topic and somehow end up discussing an entire universe. 😭</span>
+        </span>
+      </button>
+      <button type="button" class="card" aria-expanded="false">
+        <span class="inner">
+          <span class="face front"><b>Question 3</b>What makes our friendship special?<i>Tap to reveal 🔍</i></span>
+          <span class="face back" aria-hidden="true">All those random conversations, silly jokes, shared laughter, unexpected gossip sessions, and ordinary moments that somehow become unforgettable memories.</span>
+        </span>
+      </button>
+    </div>
+    <p id="answer-live" class="sr" aria-live="polite"></p>
+    <div id="unlocked" hidden>
+      <p class="lead">Congratulations! You have successfully unlocked the friendship archive. 😂</p>
+      <button class="btn" type="button" data-next>SHOW ME OUR MEMORIES →</button>
+    </div>
+  </section>
+
+  <!-- 3. PHOTOS -->
+  <section class="stage" data-stage="2" hidden>
+    <h2 tabindex="-1">THE MEMORY ARCHIVE 📸</h2>
+    <p class="hint">Three pictures, countless laughs, and memories worth keeping.</p>
+    <figure id="polaroid">
+      <div class="frame"><img id="photo" src="assets/photo1.jpg" alt=""></div>
+      <figcaption id="caption" aria-live="polite"></figcaption>
+    </figure>
+    <p id="count" class="hint"></p>
+    <button id="next-memory" class="btn" type="button">NEXT MEMORY →</button>
+    <div id="memories-done" hidden>
+      <p class="lead">Well, that was a little trip down memory lane! ❤️</p>
+      <button class="btn" type="button" data-next>OPEN THE GOSSIP ARCHIVE →</button>
+    </div>
+  </section>
+
+  <!-- 4. GOSSIP -->
+  <section class="stage" data-stage="3" hidden>
+    <article class="dossier">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>gossip_records.secret</span></div>
+      <div class="stamp" aria-hidden="true">CLASSIFIED</div>
+      <h2 tabindex="-1">TOP SECRET: SANIYA &amp; WAHIDUZ FRIENDSHIP RECORDS</h2>
+      <div id="letter">
+        <p>Dear Saniya,</p>
+        <p>First of all, congratulations on surviving another year of my nonsense. 😂</p>
+        <p>Honestly, some friendships are built through big adventures, and some are built through random conversations, endless gossip, silly jokes, and laughing at things that probably aren't even funny to other people.</p>
+        <p>Ours has a little bit of everything.</p>
+        <p>From random discussions to unexpected gossip sessions, from serious conversations to completely meaningless topics, we somehow manage to turn ordinary moments into entertainment.</p>
+        <p>And of course, we cannot forget your legendary food standards.</p>
+        <p class="verdicts">Junk food? <em>Rejected.</em><br>Packaged food? <em>Not approved.</em><br>Healthy choices? <em>Probably under investigation.</em> 😂</p>
+        <p>But jokes aside, I'm genuinely grateful for all the fun, laughter, and memories.</p>
+        <p>As we enter 2027, I hope you achieve everything you are working towards.</p>
+        <p>May your days be full of happiness, your dreams come closer, your worries become lighter, and your life bring you countless reasons to smile.</p>
+        <p>Never lose your fun personality.</p>
+        <p>And please, never run out of gossip topics. Our friendship department depends on it. 😭</p>
+        <p>Happy New Year, Saniya!</p>
+        <p>Stay happy, stay healthy, keep shining, and keep being yourself.</p>
+        <p class="sign">— Wahiduz ❤️</p>
+      </div>
+      <p class="status">FRIENDSHIP STATUS: STILL UNMATCHED.</p>
+    </article>
+    <button class="btn" type="button" data-next>UNLOCK THE FINAL SURPRISE →</button>
+  </section>
+
+  <!-- 5. FLOWER -->
+  <section class="stage" data-stage="4" hidden>
+    <h2 class="sr" tabindex="-1">Your final surprise: a sunflower blooming</h2>
+    <svg id="flower" viewBox="0 0 400 520" role="img" aria-label="A sunflower growing and blooming">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".65"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+        <linearGradient id="petalA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8870f"/><stop offset="1" stop-color="#ffd83d"/></linearGradient>
+        <linearGradient id="petalB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f5a800"/><stop offset="1" stop-color="#fff08a"/></linearGradient>
+        <radialGradient id="core"><stop offset="0" stop-color="#8a5a22"/><stop offset="1" stop-color="#3b2109"/></radialGradient>
+      </defs>
+      <circle class="halo" cx="200" cy="170" r="190" fill="url(#glow)"/>
+      <path class="stem" pathLength="1" d="M200 520C196 450 228 400 212 330S190 235 200 170"/>
+      <g transform="translate(213 390)"><g class="leaf l1"><path d="M0 0C30-52 100-56 132-34C104 12 40 26 0 0Z"/><path class="vein" d="M4-1Q60-20 118-32"/></g></g>
+      <g transform="translate(205 310)"><g class="leaf l2"><path d="M0 0C-26-50-90-60-122-42C-100 4-40 24 0 0Z"/><path class="vein" d="M-4-1Q-56-24-108-40"/></g></g>
+      <g transform="translate(200 170)">
+        <g id="petals"></g>
+        <g class="bud"><path d="M0-34C24-22 30 8 0 24C-30 8-24-22 0-34Z" fill="#ffc21f"/><path d="M-28 0C-20 30 20 30 28 0C14 14 8-6 0 8C-8-6-14 14-28 0Z" fill="#3f9b52"/></g>
+        <g class="head"><circle r="46" fill="url(#core)"/><g id="seeds"></g></g>
+      </g>
+    </svg>
+    <div id="finale" hidden>
+      <p class="quote">Some people make life a little more colourful just by being part of it.</p>
+      <p>Thank you for all the laughs, random conversations, and unforgettable gossip sessions.</p>
+      <p>May 2027 bring you beautiful opportunities, endless happiness, good health, and countless reasons to smile.</p>
+      <p class="year">Happy New Year, Saniya! 🌻</p>
+      <p class="sign">Your gossip partner,<br>Wahiduz ✨</p>
+      <button id="replay" class="btn" type="button">↻ REPLAY THE INVESTIGATION</button>
+    </div>
+  </section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<p id="toast" role="status"></p>
+<audio id="audio" src="assets/music.mp3" loop preload="none"></audio>
+<noscript><p style="padding:2rem;text-align:center">Please turn on JavaScript to open The Saniya Files.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
